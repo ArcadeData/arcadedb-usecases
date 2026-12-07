@@ -34,7 +34,7 @@ docker compose up -d
 ./setup.sh
 ```
 
-This downloads the Florida road network into `data/` (about 38 MB, once), turns it into the CSV of the batch endpoint,
+This turns the Florida road network in `dimacs/` into the CSV of the batch endpoint (in `data/`, once),
 loads it with one `POST /api/v1/batch` request (GraphBatch on the server: about 11 seconds), names a few junctions after
 the cities they are in, creates the `Florida` Graph Analytical View with a contraction hierarchy for `km` and one for
 `minutes`, and waits until both are ready.
@@ -105,8 +105,8 @@ What to look for (Apple M5 Pro, through the HTTP API):
 
 ## Data
 
-- [DIMACS 9th Implementation Challenge](https://www.diag.uniroma1.it/challenge9/download.shtml), USA road networks,
-  Florida: `USA-road-d.FLA.gr.gz` (lengths), `USA-road-t.FLA.gr.gz` (travel times, the same arcs in the same order) and
+- [DIMACS 9th Implementation Challenge](http://www.dis.uniroma1.it/challenge9/download.shtml), USA road networks,
+  Florida, kept in [`dimacs/`](dimacs/README.md) since the challenge's website went offline: `USA-road-d.FLA.gr.gz` (lengths), `USA-road-t.FLA.gr.gz` (travel times, the same arcs in the same order) and
   `USA-road-d.FLA.co.gz` (coordinates), derived from the TIGER/Line data of the US Census Bureau.
 - `km` is the DIMACS length, in tenths of a meter, divided by 10,000. `minutes` is the DIMACS travel time read as
   millionths of an hour: the file does not state its unit, but with that reading its four road classes drive at 40, 60,

@@ -12,10 +12,6 @@ import com.arcadedb.query.sql.executor.ResultSet;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,18 +28,16 @@ import java.util.zip.GZIPInputStream;
  * Customizable Contraction Hierarchy, the shortest against the fastest route, and a traffic jam.
  * <p>
  * Run it from the route-planning directory, with Java 21+ and the lib folder of an ArcadeDB 26.10.2+ distribution. It
- * downloads the road network into data/ the first time (about 38 MB), as setup.sh does:
+ * reads the road network from dimacs/, as setup.sh does:
  * <pre>
  *   java -Xmx4g -cp "$ARCADEDB_HOME/lib/*" embedded/FloridaRoutes.java
  * </pre>
  */
 public class FloridaRoutes {
-  private static final String DIMACS = "https://www.diag.uniroma1.it/challenge9/data/";
-
   public static void main(final String[] args) throws Exception {
-    final Path distances = download("USA-road-d/USA-road-d.FLA.gr.gz");
-    final Path times = download("USA-road-t/USA-road-t.FLA.gr.gz");
-    final Path coordinates = download("USA-road-d/USA-road-d.FLA.co.gz");
+    final Path distances = Path.of("dimacs/USA-road-d.FLA.gr.gz");
+    final Path times = Path.of("dimacs/USA-road-t.FLA.gr.gz");
+    final Path coordinates = Path.of("dimacs/USA-road-d.FLA.co.gz");
 
     final DatabaseFactory factory = new DatabaseFactory("./target/databases/florida-routes");
     if (factory.exists())
@@ -176,17 +170,6 @@ public class FloridaRoutes {
       else
         db.command("sql", sql).close();
     }
-  }
-
-  private static Path download(final String file) throws Exception {
-    final Path path = Path.of("data", file.substring(file.indexOf('/') + 1));
-    if (!Files.exists(path)) {
-      Files.createDirectories(path.getParent());
-      System.out.println("Downloading " + DIMACS + file + "...");
-      HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()
-          .send(HttpRequest.newBuilder(URI.create(DIMACS + file)).build(), HttpResponse.BodyHandlers.ofFile(path));
-    }
-    return path;
   }
 
   private static BufferedReader gzip(final Path path) throws Exception {
