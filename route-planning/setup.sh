@@ -7,27 +7,16 @@ ARCADEDB_PASS="${ARCADEDB_PASS:-arcadedb}"
 DB_NAME="RoutePlanning"
 
 # The Florida road network of the 9th DIMACS Implementation Challenge: the same 2,712,798 road segments with their
-# length (USA-road-d, in tenths of a meter) and their travel time (USA-road-t), plus the junctions' coordinates
-DIMACS="https://www.diag.uniroma1.it/challenge9/data"
+# length (USA-road-d, in tenths of a meter) and their travel time (USA-road-t), plus the junctions' coordinates.
+# The challenge's website is no longer reachable: the three files are kept in dimacs/ (see dimacs/README.md).
+cd "$(dirname "$0")"
+DIMACS="dimacs"
 DATA="data"
-DISTANCES="${DATA}/USA-road-d.FLA.gr.gz"
-TIMES="${DATA}/USA-road-t.FLA.gr.gz"
-COORDINATES="${DATA}/USA-road-d.FLA.co.gz"
+DISTANCES="${DIMACS}/USA-road-d.FLA.gr.gz"
+TIMES="${DIMACS}/USA-road-t.FLA.gr.gz"
+COORDINATES="${DIMACS}/USA-road-d.FLA.co.gz"
 CSV="${DATA}/florida.csv"
-
-# ── Download the road network (once) ─────────────────────────────────────────
 mkdir -p "${DATA}"
-download() {
-  local file="$1" url="$2"
-  if [[ ! -s "$file" ]]; then
-    echo "Downloading ${url}..."
-    curl -sfL --retry 3 -o "${file}.part" "$url"
-    mv "${file}.part" "$file"
-  fi
-}
-download "${DISTANCES}" "${DIMACS}/USA-road-d/USA-road-d.FLA.gr.gz"
-download "${TIMES}" "${DIMACS}/USA-road-t/USA-road-t.FLA.gr.gz"
-download "${COORDINATES}" "${DIMACS}/USA-road-d/USA-road-d.FLA.co.gz"
 
 # ── Convert it to the CSV of the batch endpoint (once) ───────────────────────
 # Vertices come first, in the order of their DIMACS id, so that with refMode=ordinal and ordinalBase=1 an edge names
