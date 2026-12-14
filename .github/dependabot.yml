@@ -29,6 +29,7 @@ updates:
       - "/customer-360/java"
       - "/social-network-analytics/java"
       - "/feature-store/java"
+      - "/route-planning/java"
     schedule:
       interval: weekly
       day: "sunday"
@@ -86,6 +87,7 @@ updates:
       - "/customer-360"
       - "/social-network-analytics"
       - "/feature-store"
+      - "/route-planning"
     schedule:
       interval: weekly
       day: "sunday"

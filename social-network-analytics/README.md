@@ -100,7 +100,7 @@ java -jar target/social-network-analytics.jar
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.3.1**.
+This use case targets ArcadeDB **26.12.1**.
 
 - `opencypher` and `cypher` are aliases for the language identifier
 - Edge endpoint traversal in SQL requires `@out.property` / `@in.property` syntax

@@ -71,8 +71,7 @@ java -jar target/knowledge-graph.jar
 
 ### Faceted search (Query 6)
 
-> **Faceted search needs ArcadeDB 26.12.1.** Until that release is out, `docker-compose.yml` and
-> `java/pom.xml` point to `26.12.1-SNAPSHOT` (the Docker Hub tag and Maven Central snapshots).
+> **Faceted search needs ArcadeDB 26.12.1** or later.
 
 Query 6 runs a full-text search and returns, in the same response, how the matches split by topic, by
 year and by era. The counts cover every match, not only the `LIMIT` page:
@@ -104,7 +103,7 @@ their counts. Over HTTP the facets come back in a `facets` object next to `resul
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.12.1** (currently `26.12.1-SNAPSHOT`). Vector similarity uses
+This use case targets ArcadeDB **26.12.1**. Vector similarity uses
 `vectorNeighbors('IndexName[property]', vector, k)` with an `LSM_VECTOR` index.
 Full-text search uses `SEARCH_INDEX('Paper[abstract]', 'query')` against a `FULL_TEXT` index on
 `Paper(abstract)`.

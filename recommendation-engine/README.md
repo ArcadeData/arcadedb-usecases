@@ -69,8 +69,7 @@ java -jar target/recommendation-engine.jar
 
 ### Faceted catalog (Query 7)
 
-> **Faceted search needs ArcadeDB 26.12.1.** Until that release is out, `docker-compose.yml` and
-> `java/pom.xml` point to `26.12.1-SNAPSHOT` (the Docker Hub tag and Maven Central snapshots).
+> **Faceted search needs ArcadeDB 26.12.1** or later.
 
 Query 7 is the left-hand panel of a shop page: the product list plus counts per category, price band
 and availability, in one round trip:
@@ -100,7 +99,7 @@ that price band, and the price facet still counts the other bands in Sports.
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.12.1** (currently `26.12.1-SNAPSHOT`). Vector similarity queries use
+This use case targets ArcadeDB **26.12.1**. Vector similarity queries use
 `vectorNeighbors('IndexName[property]', vector, k)` with an `LSM_VECTOR`
 index. The index name format is `TypeName[propertyName]`.
 

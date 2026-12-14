@@ -1,7 +1,7 @@
 services:
   arcadedb:
     # Customizable Contraction Hierarchies ship starting with ArcadeDB 26.10.2
-    image: arcadedata/arcadedb:26.10.2
+    image: arcadedata/arcadedb:26.12.1
     ports:
       - "2480:2480"
     environment:

@@ -101,7 +101,7 @@ The time range is preset to the sample data window (2026-02-20 10:00–12:00 UTC
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.3.1**. Time-series queries use native
+This use case targets ArcadeDB **26.12.1**. Time-series queries use native
 `ts.timeBucket()`, `ts.rate()`, `ts.percentile()`, and `ts.interpolate()` functions.
 Graph and time-series data are correlated using a two-step query pattern: a graph
 traversal to identify entities, followed by a time-series query filtered to those entities.

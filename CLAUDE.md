@@ -10,21 +10,24 @@ A collection of self-contained projects demonstrating [ArcadeDB](https://arcaded
 
 | Directory | Database Name | ArcadeDB Version | Java | Connectivity |
 |-----------|--------------|------------------|------|-------------|
-| `recommendation-engine/` | `RecommendationEngine` | 26.12.1-SNAPSHOT | 21 | HTTP API (`arcadedb-network`) |
-| `knowledge-graphs/` | `KnowledgeGraph` | 26.12.1-SNAPSHOT | 21 | HTTP API (`arcadedb-network`) |
-| `graph-rag/` | `GraphRAG` | 26.11.1 | 21 | Bolt (`neo4j-java-driver`) + LangChain4j |
-| `fraud-detection/` | `FraudDetection` | 26.12.1-SNAPSHOT | 21 | HTTP API (`arcadedb-network`) |
-| `supply-chain/` | `SupplyChain` | 26.11.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`pg`) |
-| `iam/` | `IAM` | 26.11.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`psycopg`) |
-| `feature-store/` | `FeatureStore` | 26.11.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`pg`) |
-| `route-planning/` | `RoutePlanning` | 26.10.2 | 21 | HTTP API (`arcadedb-network`) + batch endpoint; `embedded/` single-file GraphBatch loader |
+| `recommendation-engine/` | `RecommendationEngine` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) |
+| `knowledge-graphs/` | `KnowledgeGraph` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) |
+| `graph-rag/` | `GraphRAG` | 26.12.1 | 21 | Bolt (`neo4j-java-driver`) + LangChain4j |
+| `fraud-detection/` | `FraudDetection` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) |
+| `realtime-analytics/` | `RealtimeAnalytics` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) + Grafana |
+| `social-network-analytics/` | `SocialNetwork` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) |
+| `supply-chain/` | `SupplyChain` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`pg`) |
+| `iam/` | `IAM` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`psycopg`) + Bolt |
+| `customer-360/` | `Customer360` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) |
+| `feature-store/` | `FeatureStore` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) + PostgreSQL (`pg`) |
+| `route-planning/` | `RoutePlanning` | 26.12.1 | 21 | HTTP API (`arcadedb-network`) + batch endpoint; `embedded/` single-file GraphBatch loader |
 
 ## Directory Structure (per use case)
 
 Every use case follows this exact layout:
 ```
 <use-case>/
-├── docker-compose.yml          # Single arcadedb service, port 2480 (+2424 for Bolt)
+├── docker-compose.yml          # arcadedb service, port 2480 (+5432 Postgres, +7687 Bolt where used)
 ├── setup.sh                    # Waits for ArcadeDB, creates DB, applies sql/ files
 ├── sql/
 │   ├── 01-schema.sql           # One SQL statement per line (setup.sh strips trailing semicolons)
@@ -72,16 +75,17 @@ Every use case follows this exact layout:
 - Root password: `JAVA_OPTS: "-Darcadedb.server.rootPassword=arcadedb"`
   (not `ARCADEDB_SERVER_ROOTPASSWORD` — the env var doesn't work in 26.3.1)
 - Healthcheck: `curl -sf http://localhost:2480/api/v1/ready`, interval 5s, retries 20
-- graph-rag additionally exposes port 7687 for Bolt (ArcadeDB defaults to 7687, not 2424)
+- graph-rag and iam expose port 7687 for Bolt (ArcadeDB defaults to 7687, not 2424)
+- supply-chain, iam and feature-store expose port 5432 for the PostgreSQL protocol
 
 ## ArcadeDB API Quirks (Discovered During Implementation)
 
 - `vectorDistance()` does not exist in 26.3.1; use `vectorNeighbors('TypeName[property]', vector, k)` with an `LSM_VECTOR` index
 - Vector indexes require the full index name format: `TypeName[propertyName]`
 - `LET $var = (SELECT ... GROUP BY ...)` syntax is not supported
-- `SEARCH_INDEX()` not supported in WHERE clauses; use `SEARCH_CLASS('query')` for full-text
+- Full-text search: `SEARCH_INDEX('TypeName[property]', 'query') = true` against a `FULL_TEXT` index
 - Cypher doesn't resolve parent type labels to subtypes (e.g., `:Entity` won't match `Person`)
-- ArcadeDB Bolt protocol implements protocol v4; Neo4j driver 5.x fails handshake — use `neo4j-java-driver:4.4.12`
+- Bolt clients use `neo4j-java-driver` 6.x (version set in each `pom.xml`)
 - Edges require vertex endpoints — use VERTEX TYPE (not DOCUMENT TYPE) for types that participate in edges
 - Faceted search (`SELECT ... FACETS`) needs 26.12.1 and a `COLUMNAR` index per faceted property; it projects the record's own
   properties only, so facets over related vertices need a denormalized property (lists use `BY ITEM`). `FACETS` goes before `LIMIT`

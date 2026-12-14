@@ -114,7 +114,7 @@ What to look for (Apple M5 Pro, through the HTTP API):
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.10.2**, the first release with Customizable Contraction Hierarchies. They run on
+This use case targets ArcadeDB **26.12.1**. Customizable Contraction Hierarchies need 26.10.2 or later. They run on
 the server: the Java client only sends queries over HTTP, so any recent `arcadedb-network` works with it.
 
 ## Reference
