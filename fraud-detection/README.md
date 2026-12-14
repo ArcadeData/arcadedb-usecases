@@ -80,8 +80,7 @@ java -jar target/fraud-detection.jar
 
 ### Investigation triage (Query 9)
 
-> **Faceted search needs ArcadeDB 26.12.1.** Until that release is out, `docker-compose.yml` and
-> `java/pom.xml` point to `26.12.1-SNAPSHOT` (the Docker Hub tag and Maven Central snapshots).
+> **Faceted search needs ArcadeDB 26.12.1** or later.
 
 Query 9 gives an analyst the transaction list plus where it concentrates: by merchant, by account, by
 amount band (including the band just below the 10k reporting threshold) and per day:
@@ -113,7 +112,7 @@ Each faceted property has a `COLUMNAR` index. The drill-down selects merchant "T
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.12.1** (currently `26.12.1-SNAPSHOT`). It uses:
+This use case targets ArcadeDB **26.12.1**. It uses:
 - `SELECT ... FACETS` over `COLUMNAR` indexes for investigation triage
 - `vectorCosineSimilarity()` for behavioral anomaly detection with `LSM_VECTOR` indexes
 - Subquery wrapping for `HAVING`-equivalent filtering (ArcadeDB does not support `HAVING`)

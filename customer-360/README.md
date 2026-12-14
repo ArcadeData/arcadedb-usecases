@@ -98,7 +98,7 @@ The `Device`, `Address`, and `Campaign` types with their edges (`LIVES_AT`, `USE
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.3.1**. Vector indexes use
+This use case targets ArcadeDB **26.12.1**. Vector indexes use
 `LSM_VECTOR METADATA { dimensions: 8, similarity: 'COSINE' }`.
 Full-text search uses `FULL_TEXT` index on Ticket content.
 

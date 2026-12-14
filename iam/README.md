@@ -129,7 +129,7 @@ access `AccessLog` (a document type outside the graph) or use `vectorNeighbors()
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.3.1**. Key notes:
+This use case targets ArcadeDB **26.12.1**. Key notes:
 
 - Vector similarity queries use `vectorNeighbors('IndexName[property]', vector, k)` with an `LSM_VECTOR` index
 - The PostgreSQL wire protocol is enabled via `PostgresProtocolPlugin`

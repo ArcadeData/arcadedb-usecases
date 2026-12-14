@@ -95,7 +95,7 @@ since the PostgreSQL wire protocol only accepts SQL.
 
 ## ArcadeDB Version Notes
 
-This use case targets ArcadeDB **26.3.1**. Vector similarity queries use
+This use case targets ArcadeDB **26.12.1**. Vector similarity queries use
 `vectorNeighbors('Supplier[capability_vec]', vector, k)` with an `LSM_VECTOR`
 index. The PostgreSQL protocol is enabled via the `Postgres:com.arcadedb.postgres.PostgresProtocolPlugin`
 server plugin on port 5432.
